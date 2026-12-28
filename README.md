@@ -3,7 +3,7 @@
 > **English**: A DeepSeek Harness web plugin that rotates your app background wallpaper from a folder on a timer, with cross-fade transitions and readability controls.
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-1.0.1-0ea5e9.svg)](wallpaper-rotator/package.json)
+[![Version](https://img.shields.io/badge/version-1.0.2-0ea5e9.svg)](wallpaper-rotator/package.json)
 [![DSH Plugin](https://img.shields.io/badge/DSH-plugin-4f46e5.svg)](https://github.com/topics/dsh-plugin)
 
 指定一个图片文件夹，插件按你设的间隔把 DSH 的应用背景壁纸一张张换过去（带交叉淡化）；没配文件夹就用随插件分发的 4 张 SVG 渐变壁纸。因为壁纸铺在整个界面的最底层，插件同时给了三个可读性旋钮，让面板和文字在花哨的图上仍然看得清。
@@ -43,11 +43,11 @@
 <a id="quickstart"></a>
 ## 快速开始
 
-**前提**：已经装好 DSH，并且用的是 **web 剖面**（`--profile web`）。npm 上目前是 `1.0.0`（仓库源码已是 `1.0.1`，走下面的 GitHub 那行才能拿到），装它不需要 Node、不需要编译、没有运行时依赖。
+**前提**：已经装好 DSH，并且用的是 **web 剖面**（`--profile web`）。npm 上目前是 `1.0.0`（仓库源码已是 `1.0.2`，走下面的 GitHub 那行才能拿到），装它不需要 Node、不需要编译、没有运行时依赖。
 
 ```powershell
 dsh plugin --profile web add dsh-wallpaper-rotator                 # 从 npm 装（npm 上目前是 1.0.0）
-# 或者：dsh plugin --profile web add github:liceses/dsh-wallpaper-rotator   # 最新源码（1.0.1）
+# 或者：dsh plugin --profile web add github:liceses/dsh-wallpaper-rotator   # 最新源码（1.0.2）
 dsh web                                                           # 重启 web 进程才生效
 ```
 
@@ -291,9 +291,8 @@ node --check wallpaper-rotator/lib/client.js
 <a id="compat"></a>
 ## 兼容性
 
-- **支持的 DSH 版本**：`engines.dsh = ^0.1.7-rc.1 || ^0.2.1-rc.1`，实测通过 `0.1.7-rc.2` 与 `0.2.1-rc.2`。
-  DSH 安装与启动时都会拿这条声明做硬校验，不匹配就拒绝装载；要在未声明的版本上试，
-  用 `dsh plugin --profile <name> allow-version dsh-wallpaper-rotator@<ver> --dsh-version <ver> --accept-risk` 精确放行。
+- **支持的 DSH 版本**：仅 DSH `0.4.x`（`engines.dsh = ^0.4.0-rc.1`，以 DSH `0.4.0-rc.1` 为最低兼容版本）。
+  DSH 安装与启动时都会拿这条声明做硬校验；低于该版本不在支持范围内。
 - 路由前缀 `/plugins/wallpaper-rotator`（webServer 最长前缀优先，与 client-modules 的 `/plugins` bundle 路由共存）
 - 行 id `wallpaper-rotator`、包名 `dsh-wallpaper-rotator`、配置文件名、主题覆盖 source、CSS 类前缀 `.dswp-` 均唯一
 - 壁纸层仅用 `html::before/::after`（`z-index:-1`）与 `<html>` 内联 CSS 变量，不触碰其他插件 DOM
@@ -337,6 +336,7 @@ dsh --profile lab --port 31999 --no-open
 
 | 版本 | 说明 |
 |---|---|
+| 1.0.2 | 面向 DSH 0.4.x：迁移客户端 timer 服务键，修复设置页双层包裹并按官方 720px 内容宽度居中 |
 | 1.0.1 | 兼容 DSH 0.2.x：`engines.dsh` 放宽为 `^0.1.7-rc.1 \|\| ^0.2.1-rc.1`（0.2.1-rc.2 实测通过）；补上 `dsh.manifestVersion`。业务代码未改 |
 | 1.0.0 | 静态插件包：路由 / 配置持久化 / 内置壁纸集 / 毛玻璃 / 文字阴影 / 压暗随层内嵌 / 无跳变交叉淡化 |
 

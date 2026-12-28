@@ -24,7 +24,7 @@ window.__ModuleLoader__.load({
     /** Cordis 插件名（与 patch 行 id 一致）。 */
     const name = "wallpaper-rotator";
     /** 依赖的客户端服务。 */
-    const inject = ["slots", "theme", "timer"];
+    const inject = ["slots", "theme", "std:timer"];
 
     /** 本插件 Host 路由前缀。 */
     const API = "/plugins/wallpaper-rotator";
@@ -98,7 +98,7 @@ window.__ModuleLoader__.load({
         @media (prefers-reduced-motion: reduce) {
           html::before, html::after { transition: none; }
         }
-        .dswp-page { padding: 4px 20px 28px; max-width: 620px; display: flex; flex-direction: column; gap: 16px; }
+        .dswp-page { box-sizing: border-box; width: 100%; max-width: 720px; margin-inline: auto; padding: 4px 0 28px; display: flex; flex-direction: column; gap: 16px; }
         .dswp-card {
           background: var(--dsw-alias-bg-layer-1); border: 1px solid var(--dsw-alias-border-l1);
           border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 12px;
@@ -628,7 +628,7 @@ window.__ModuleLoader__.load({
 
       ctx.effect(() => ctx.slots.inject("settings.section", () => ctx.slots.register(
         { name: "settings.section", id: "wallpaper", order: 25, label: "壁纸轮换" },
-        () => h("div", { className: "dswp-page" }, h(SettingsView))
+        () => h(SettingsView)
       )), "wallpaper-rotator: settings section");
 
       // ================= 卸载清理 =================
