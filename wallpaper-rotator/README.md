@@ -93,10 +93,8 @@ node --check lib/client.js
 
 ## 兼容性
 
-- **支持的 DSH 版本**：`engines.dsh = ^0.1.7-rc.1 || ^0.2.1-rc.1`，实测通过 `0.1.7-rc.2` 与 `0.2.1-rc.2`
-  （宿主路由 `/plugins/wallpaper-rotator/*` 与浏览器半区 bundle 都验过）。
-  这是硬门禁：DSH 安装和启动时都会比对，不匹配直接拒绝装载；
-  要在未声明的版本上试，用 `dsh plugin --profile <name> allow-version dsh-wallpaper-rotator@<ver> --dsh-version <ver> --accept-risk` 精确放行（只需该包该版本）。
+- **支持的 DSH 版本**：仅 DSH `0.4.x`（`engines.dsh = ^0.4.0-rc.1`，以 DSH `0.4.0-rc.1` 为最低兼容版本）。
+  这是硬门禁：低于该版本的 DSH 不在支持范围内，安装和启动时都会拒绝不匹配的版本。
 - 路由前缀、行 id、包名、配置文件名、主题覆盖 source（`wallpaper-rotator`）、CSS 类前缀（`.dswp-`）均唯一
 - 壁纸层仅使用 `html::before/::after`（`z-index:-1`）与 `<html>` 内联 CSS 变量，不触碰其他插件 DOM
 - 主题覆盖经 `theme.overrideTokens` 分层合成，与其他插件令牌覆盖共存

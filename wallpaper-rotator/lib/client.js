@@ -24,7 +24,7 @@ window.__ModuleLoader__.load({
     /** Cordis 插件名（与 patch 行 id 一致）。 */
     const name = "wallpaper-rotator";
     /** 依赖的客户端服务。 */
-    const inject = ["slots", "theme", "timer"];
+    const inject = ["slots", "theme", "std:timer"];
 
     /** 本插件 Host 路由前缀。 */
     const API = "/plugins/wallpaper-rotator";
@@ -98,7 +98,7 @@ window.__ModuleLoader__.load({
         @media (prefers-reduced-motion: reduce) {
           html::before, html::after { transition: none; }
         }
-        .dswp-page { padding: 4px 20px 28px; max-width: 620px; display: flex; flex-direction: column; gap: 16px; }
+        .dswp-page { display: flex; flex-direction: column; gap: 28px; padding: 8px 0 48px; max-width: 800px; width: 100%; margin: 0 auto; box-sizing: border-box; }
         .dswp-card {
           background: var(--dsw-alias-bg-layer-1); border: 1px solid var(--dsw-alias-border-l1);
           border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 12px;
@@ -117,15 +117,29 @@ window.__ModuleLoader__.load({
         .dswp-input.dswp-num { width: 84px; }
         .dswp-btn {
           box-sizing: border-box; height: 32px; padding: 0 14px; cursor: pointer;
-          background: var(--dsw-alias-bg-layer-2); color: var(--dsw-alias-label-primary);
-          border: 1px solid var(--dsw-alias-border-l1); border-radius: 8px;
+          background: var(--dsw-alias-button-elevated-fill); color: var(--dsw-alias-label-primary);
+          border: 0.5px solid transparent; border-radius: var(--dsw-radius-sm);
+          box-shadow: inset 0 0 0 var(--dsh-hairline-width, 0.5px) var(--dsh-button-outline-color, var(--dsw-alias-border-l3));
           font-family: inherit; font-size: 13px; line-height: 20px; flex: none;
+          transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), color 150ms cubic-bezier(0.22, 1, 0.36, 1), transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
         }
-        .dswp-btn:hover { background: var(--dsw-alias-bg-layer-3, var(--dsw-alias-bg-layer-2)); }
+        @media (hover: hover) {
+          .dswp-btn:hover:not(:disabled) { background: var(--dsw-alias-interactive-bg-hover-solid); }
+          .dswp-btn-primary:hover:not(:disabled) { background: var(--dsw-alias-button-primary-hover); }
+        }
+        .dswp-btn:active:not(:disabled) { transform: scale(0.98); }
+        .dswp-btn:focus-visible {
+          outline: var(--dsw-focus-ring-width) solid var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary));
+          outline-offset: 2px;
+        }
+        .dswp-btn:disabled { cursor: not-allowed; opacity: 0.4; }
         .dswp-btn-primary {
-          background: var(--dsw-alias-brand-primary); border-color: transparent; color: #fff;
+          background: var(--dsw-alias-button-primary-fill); border-color: transparent;
+          box-shadow: none; color: var(--dsw-alias-label-primary-foreground);
         }
-        .dswp-btn-primary:hover { opacity: 0.9; background: var(--dsw-alias-brand-primary); }
+        @media (prefers-reduced-motion: reduce) {
+          .dswp-btn { transition: none; }
+        }
         .dswp-hint { font-size: 12px; line-height: 18px; color: var(--dsw-alias-label-secondary); }
         .dswp-error { font-size: 12px; line-height: 18px; color: var(--dsw-alias-state-error-primary); }
         .dswp-ok { font-size: 12px; line-height: 18px; color: var(--dsw-alias-state-success-primary); }
@@ -140,8 +154,12 @@ window.__ModuleLoader__.load({
           position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%;
           background: var(--dsw-alias-label-secondary); transition: transform 0.15s ease, background 0.15s ease;
         }
+        .dswp-switch input:focus-visible ~ .dswp-track {
+          outline: var(--dsw-focus-ring-width) solid var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary));
+          outline-offset: 2px;
+        }
         .dswp-switch input:checked ~ .dswp-track { background: var(--dsw-alias-brand-primary); border-color: transparent; }
-        .dswp-switch input:checked ~ .dswp-thumb { transform: translateX(18px); background: #fff; }
+        .dswp-switch input:checked ~ .dswp-thumb { transform: translateX(18px); background: var(--dsw-alias-label-primary-foreground); }
         .dswp-slider { flex: 1; accent-color: var(--dsw-alias-brand-primary); }
         .dswp-preview {
           width: 180px; height: 101px; border-radius: 10px; object-fit: cover; flex: none;
@@ -628,7 +646,7 @@ window.__ModuleLoader__.load({
 
       ctx.effect(() => ctx.slots.inject("settings.section", () => ctx.slots.register(
         { name: "settings.section", id: "wallpaper", order: 25, label: "壁纸轮换" },
-        () => h("div", { className: "dswp-page" }, h(SettingsView))
+        () => h(SettingsView)
       )), "wallpaper-rotator: settings section");
 
       // ================= 卸载清理 =================
